@@ -1,5 +1,6 @@
 package com.nicoletfear.lib.module;
 
+import com.nicoletfear.lib.DoNotMutate;
 import com.nicoletfear.lib.device.absencoder.AbsoluteEncoder;
 import com.nicoletfear.lib.device.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.device.absencoder.AbsoluteEncoderInputsAutoLogged;
@@ -138,6 +139,7 @@ public abstract class Module implements AutoCloseable {
     public abstract void log();
 
     @Override
+    @DoNotMutate
     public void close() throws Exception {
         leader.close();
 

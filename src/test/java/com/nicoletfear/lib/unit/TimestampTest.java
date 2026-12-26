@@ -14,6 +14,8 @@ class TimestampTest {
         assertFalse(Seconds.timestamp(10.0).before(Seconds.timestamp(9.0)));
         assertTrue(Seconds.timestamp(9.0).before(Seconds.timestamp(10.0)));
         assertFalse(Seconds.timestamp(9.0).after(Seconds.timestamp(10.0)));
+        assertFalse(Seconds.timestamp(1.0).after(Seconds.timestamp(1.0)));
+        assertFalse(Seconds.timestamp(1.0).before(Seconds.timestamp(1.0)));
     }
 
     @Test

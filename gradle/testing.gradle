@@ -182,7 +182,7 @@ def mutationTest = tasks.register('mutationTest', JavaExec) {
             '--reportDir', pitestReportDir.get().asFile.absolutePath,
             '--targetClasses', mutationTargetClasses,
             '--targetTests', 'com.nicoletfear.*Test',
-            '--excludedClasses', 'com.nicoletfear.robot.constants.BuildConstants,com.nicoletfear.robot.Main,com.nicoletfear.*Test,com.nicoletfear.lib.unit.TestQuantity,com.nicoletfear.lib.unit.TestUnit',
+            '--excludedClasses', 'com.nicoletfear.robot.constants.BuildConstants,com.nicoletfear.robot.Main,com.nicoletfear.*Test*,com.nicoletfear.*AutoLogged',
             '--sourceDirs', sourceSets.main.java.srcDirs.collect {
                 it.absolutePath
             }.join(','),

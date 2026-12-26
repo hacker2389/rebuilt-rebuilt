@@ -35,7 +35,7 @@ public record AbsoluteEncoderBuilder(CanId id, SimulationManager simulationManag
      *
      * @param simulationManager new simulation manager
      */
-    public AbsoluteEncoderBuilder withId(SimulationManager simulationManager) {
+    public AbsoluteEncoderBuilder withSimulationManager(SimulationManager simulationManager) {
         return new AbsoluteEncoderBuilder(id, simulationManager, offset, motorId);
     }
 

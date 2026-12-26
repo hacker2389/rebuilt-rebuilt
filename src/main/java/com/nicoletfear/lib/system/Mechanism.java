@@ -1,5 +1,6 @@
 package com.nicoletfear.lib.system;
 
+import com.nicoletfear.lib.DoNotMutate;
 import com.nicoletfear.lib.module.Module;
 
 /**
@@ -48,7 +49,9 @@ public abstract class Mechanism<S extends State, M extends Module> extends Subsy
     }
 
     @Override
+    @DoNotMutate
     public void close() throws Exception {
+        super.close();
         module.close();
     }
 }

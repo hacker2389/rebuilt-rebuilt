@@ -13,7 +13,7 @@ public final class SimCanRangeTimeOfFlight extends CanRangeTimeOfFlight {
      *
      * @param builder builder with configuration for the simulated CANrange sensor
      */
-    public SimCanRangeTimeOfFlight(TimeOfFlightBuilder builder) {
+    SimCanRangeTimeOfFlight(TimeOfFlightBuilder builder) {
         super(builder);
     }
 

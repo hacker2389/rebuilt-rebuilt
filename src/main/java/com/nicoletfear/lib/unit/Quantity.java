@@ -45,10 +45,10 @@ public abstract class Quantity<S extends Quantity<S, U>, U extends Unit<U>> impl
      * instead, we check if the difference between the values is less than a tolerance defined by the caller.
      *
      * @param other the quantity being compared
-     * @param tolerance the minimum difference at which quantities are considered unequal
+     * @param tolerance the maximum difference at which quantities are considered equal
      */
     public boolean equal(S other, S tolerance) {
-        return Math.abs(value - other.value) < tolerance.value;
+        return Math.abs(value - other.value) <= tolerance.value;
     }
 
     /**

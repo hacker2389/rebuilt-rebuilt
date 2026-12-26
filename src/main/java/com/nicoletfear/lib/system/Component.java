@@ -1,5 +1,7 @@
 package com.nicoletfear.lib.system;
 
+import com.nicoletfear.lib.DoNotMutate;
+
 /**
  * Represents a component of the robot with functionality that should be run periodically, potentially made up of other
  * components.
@@ -56,6 +58,7 @@ public abstract class Component implements AutoCloseable {
     }
 
     @Override
+    @DoNotMutate
     public void close() throws Exception {
         for (Component component : components) {
             component.close();

@@ -20,6 +20,7 @@ import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.Configurator;
 import com.nicoletfear.lib.DeviceConstants;
+import com.nicoletfear.lib.DoNotMutate;
 import com.nicoletfear.lib.unit.Angle;
 import com.nicoletfear.lib.unit.AngleUnit;
 import com.nicoletfear.lib.unit.AngularAccelerationUnit;
@@ -100,12 +101,12 @@ public class TalonFxMotor implements Motor {
      *
      * <p>The motor's status signals are configured to update at 100 Hz.
      *
-     * @param config configuration for the motor
+     * @param builder builder with configuration for the motor
      */
-    public TalonFxMotor(MotorBuilder config) {
-        id = config.id();
+    TalonFxMotor(MotorBuilder builder) {
+        id = builder.id();
         motor = new TalonFX(id.id(), id.bus());
-        Configurator.applyTalonFxConfiguration(motor, config.getTalonFXConfiguration());
+        Configurator.applyTalonFxConfiguration(motor, builder.getTalonFXConfiguration());
 
         positionSignal = motor.getPosition();
         velocitySignal = motor.getVelocity();
@@ -238,6 +239,7 @@ public class TalonFxMotor implements Motor {
     }
 
     @Override
+    @DoNotMutate
     public void close() {
         motor.close();
     }

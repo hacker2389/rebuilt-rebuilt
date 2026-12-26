@@ -39,7 +39,7 @@ public final class SimTalonFxMotor extends TalonFxMotor {
      *
      * @param builder builder with configuration for the motor
      */
-    public SimTalonFxMotor(MotorBuilder builder) {
+    SimTalonFxMotor(MotorBuilder builder) {
         super(builder);
         id = builder.id();
         simulationManager = builder.simulationManager();

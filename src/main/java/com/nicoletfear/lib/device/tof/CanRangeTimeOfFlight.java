@@ -6,6 +6,7 @@ import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.hardware.CANrange;
 import com.nicoletfear.lib.DeviceConstants;
+import com.nicoletfear.lib.DoNotMutate;
 import com.nicoletfear.lib.unit.DistanceUnit;
 import org.wpilib.units.measure.Distance;
 
@@ -31,7 +32,7 @@ public class CanRangeTimeOfFlight implements TimeOfFlight {
      *
      * @param builder builder with configuration for the CANrange sensor
      */
-    public CanRangeTimeOfFlight(TimeOfFlightBuilder builder) {
+    CanRangeTimeOfFlight(TimeOfFlightBuilder builder) {
         timeOfFlight = new CANrange(builder.id().id(), builder.id().bus());
 
         distanceSignal = timeOfFlight.getDistance();
@@ -55,6 +56,7 @@ public class CanRangeTimeOfFlight implements TimeOfFlight {
     }
 
     @Override
+    @DoNotMutate
     public void close() {
         timeOfFlight.close();
     }

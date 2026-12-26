@@ -22,7 +22,7 @@ public final class SimCanCoder extends CanCoder {
      *
      * @param builder the configuration for the CANcoder
      */
-    public SimCanCoder(AbsoluteEncoderBuilder builder) {
+    SimCanCoder(AbsoluteEncoderBuilder builder) {
         super(builder);
         motorId = builder.motorId();
         simulationManager = builder.simulationManager();

@@ -8,6 +8,7 @@ import com.ctre.phoenix6.StatusSignalCollection;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.nicoletfear.lib.Configurator;
 import com.nicoletfear.lib.DeviceConstants;
+import com.nicoletfear.lib.DoNotMutate;
 import com.nicoletfear.lib.unit.AngleUnit;
 import com.nicoletfear.lib.unit.AngularVelocityUnit;
 import org.wpilib.units.measure.Angle;
@@ -36,7 +37,7 @@ public class CanCoder implements AbsoluteEncoder {
      *
      * @param builder builder with configuration for the CANcoder
      */
-    public CanCoder(AbsoluteEncoderBuilder builder) {
+    CanCoder(AbsoluteEncoderBuilder builder) {
         absoluteEncoder = new CANcoder(builder.id().id(), builder.id().bus());
         Configurator.applyCanCoderConfiguration(absoluteEncoder, builder.getCanCoderConfiguration());
 
@@ -68,6 +69,7 @@ public class CanCoder implements AbsoluteEncoder {
     }
 
     @Override
+    @DoNotMutate
     public void close() {
         absoluteEncoder.close();
     }

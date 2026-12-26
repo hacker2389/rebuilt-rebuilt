@@ -14,7 +14,7 @@ public final class SimCanRangeBeamBreak extends CanRangeBeamBreak {
      *
      * @param builder builder with configuration for the CANrange sensor
      */
-    public SimCanRangeBeamBreak(BeamBreakBuilder builder) {
+    SimCanRangeBeamBreak(BeamBreakBuilder builder) {
         super(builder);
     }
 

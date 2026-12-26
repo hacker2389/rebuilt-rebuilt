@@ -13,7 +13,7 @@ public final class SimDigitalInputBeamBreak extends DigitalInputBeamBreak {
      *
      * @param builder builder with configuration for the beam break
      */
-    public SimDigitalInputBeamBreak(BeamBreakBuilder builder) {
+    SimDigitalInputBeamBreak(BeamBreakBuilder builder) {
         super(builder);
     }
 

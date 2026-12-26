@@ -8,6 +8,7 @@ import com.ctre.phoenix6.controls.SolidColor;
 import com.ctre.phoenix6.hardware.CANdle;
 import com.ctre.phoenix6.signals.RGBWColor;
 import com.nicoletfear.lib.DeviceConstants;
+import com.nicoletfear.lib.DoNotMutate;
 import com.nicoletfear.lib.unit.TemperatureUnit;
 import com.nicoletfear.lib.unit.VoltageUnit;
 import org.wpilib.units.measure.Temperature;
@@ -34,7 +35,7 @@ public final class Candle implements Led {
      *
      * @param builder builder with configuration for the CANdle
      */
-    public Candle(LedBuilder builder) {
+    Candle(LedBuilder builder) {
         led = new CANdle(builder.id().id(), builder.id().bus());
         ledCount = builder.ledCount();
         colorControl = new SolidColor(8, 7 + builder.ledCount());
@@ -92,6 +93,7 @@ public final class Candle implements Led {
     }
 
     @Override
+    @DoNotMutate
     public void close() {
         led.close();
     }

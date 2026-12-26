@@ -16,6 +16,8 @@ class QuantityTest {
         assertFalse(Tests2.of(1.0).lessThan(Tests1.of(1.0)));
         assertTrue(Tests1.of(1.0).lessThan(Tests2.of(1.0)));
         assertFalse(Tests1.of(1.0).greaterThan(Tests2.of(1.0)));
+        assertFalse(Tests1.of(1.0).greaterThan(Tests1.of(1.0)));
+        assertFalse(Tests1.of(1.0).lessThan(Tests1.of(1.0)));
         assertTrue(Tests1.of(5.0).equal(Tests1.of(5.0), Tests1.of(ToleranceConstants.EPSILON)));
         assertFalse(Tests1.of(5.0).notEqual(Tests1.of(5.0), Tests1.of(ToleranceConstants.EPSILON)));
         assertTrue(Tests1.of(1.0).equal(Tests1.of(1.4), Tests1.of(0.5)));
@@ -24,6 +26,8 @@ class QuantityTest {
         assertFalse(Tests1.of(5.0).equal(Tests1.of(5.1), Tests1.of(ToleranceConstants.EPSILON)));
         assertTrue(Tests1.of(1.0).notEqual(Tests1.of(1.6), Tests1.of(0.5)));
         assertFalse(Tests1.of(1.0).equal(Tests1.of(1.6), Tests1.of(0.5)));
+        assertTrue(Tests1.of(5.0).equal(Tests1.of(5.5), Tests1.of(0.5)));
+        assertFalse(Tests1.of(5.0).notEqual(Tests1.of(5.5), Tests1.of(0.5)));
     }
 
     @Test

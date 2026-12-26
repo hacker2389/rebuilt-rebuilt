@@ -8,6 +8,7 @@ import com.ctre.phoenix6.hardware.CANrange;
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.Configurator;
 import com.nicoletfear.lib.DeviceConstants;
+import com.nicoletfear.lib.DoNotMutate;
 
 /**
  * Real hardware implementation of {@link BeamBreak} using a CTRE CANrange sensor.
@@ -35,7 +36,7 @@ public class CanRangeBeamBreak implements BeamBreak {
      * @throws IllegalArgumentException if the configuration specifies any device type other than
      *     {@link BeamBreakDevice.CanRange}.
      */
-    public CanRangeBeamBreak(BeamBreakBuilder builder) {
+    CanRangeBeamBreak(BeamBreakBuilder builder) {
         beamBreak = switch (builder.device()) {
             case BeamBreakDevice.CanRange(CanId id) -> new CANrange(id.id(), id.bus());
             case BeamBreakDevice.DigitalInput _ ->
@@ -66,6 +67,7 @@ public class CanRangeBeamBreak implements BeamBreak {
     }
 
     @Override
+    @DoNotMutate
     public void close() {
         beamBreak.close();
     }

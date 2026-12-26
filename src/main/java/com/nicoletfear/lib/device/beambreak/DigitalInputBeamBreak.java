@@ -1,5 +1,6 @@
 package com.nicoletfear.lib.device.beambreak;
 
+import com.nicoletfear.lib.DoNotMutate;
 import org.wpilib.hardware.discrete.DigitalInput;
 
 /**
@@ -24,7 +25,7 @@ public class DigitalInputBeamBreak implements BeamBreak {
      * @throws IllegalArgumentException if the configuration specifies any device type other than
      *     {@link BeamBreakDevice.DigitalInput}.
      */
-    public DigitalInputBeamBreak(BeamBreakBuilder builder) {
+    DigitalInputBeamBreak(BeamBreakBuilder builder) {
         beamBreak = switch (builder.device()) {
             case BeamBreakDevice.CanRange _ ->
                 throw new IllegalArgumentException(
@@ -49,6 +50,7 @@ public class DigitalInputBeamBreak implements BeamBreak {
     }
 
     @Override
+    @DoNotMutate
     public void close() {
         beamBreak.close();
     }
