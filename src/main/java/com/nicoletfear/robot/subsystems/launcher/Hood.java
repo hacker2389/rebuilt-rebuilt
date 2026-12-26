@@ -1,16 +1,16 @@
 package com.nicoletfear.robot.subsystems.launcher;
 
-import static com.nicoletfear.lib.units.AngleUnit.Rotations;
+import static com.nicoletfear.lib.unit.AngleUnit.Rotations;
 
 import com.nicoletfear.lib.ToleranceConstants;
+import com.nicoletfear.lib.device.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.device.motor.FeedforwardValues;
 import com.nicoletfear.lib.device.motor.MotorBuilder;
-import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.module.AngularPositionModule;
 import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.units.Angle;
+import com.nicoletfear.lib.unit.Angle;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 import org.littletonrobotics.junction.Logger;
 

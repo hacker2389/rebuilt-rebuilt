@@ -13,7 +13,7 @@ def spotlessExcludes = [
     '.idea/**',
     '.vscode/**',
     'logs/**',
-    'ctre_sim/**'
+    'ctre_sim/**',
 ]
 
 spotless {

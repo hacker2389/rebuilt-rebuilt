@@ -1,6 +1,6 @@
 package com.nicoletfear.robot.subsystems.launcher;
 
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
+import static com.nicoletfear.lib.unit.AngularVelocityUnit.RotationsPerSecond;
 
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.nicoletfear.lib.ToleranceConstants;
@@ -10,7 +10,7 @@ import com.nicoletfear.lib.module.AngularVelocityModule;
 import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.units.AngularVelocity;
+import com.nicoletfear.lib.unit.AngularVelocity;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 import org.littletonrobotics.junction.Logger;
 

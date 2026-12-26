@@ -1,17 +1,17 @@
 package com.nicoletfear.lib.simulation;
 
-import static com.nicoletfear.lib.units.AngleUnit.Radians;
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
-import static com.nicoletfear.lib.units.MomentOfInertiaUnit.KilogramSquareMeters;
-import static com.nicoletfear.lib.units.TimeUnit.Seconds;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
+import static com.nicoletfear.lib.unit.AngleUnit.Radians;
+import static com.nicoletfear.lib.unit.AngularVelocityUnit.RadiansPerSecond;
+import static com.nicoletfear.lib.unit.MomentOfInertiaUnit.KilogramSquareMeters;
+import static com.nicoletfear.lib.unit.TimeUnit.Seconds;
+import static com.nicoletfear.lib.unit.VoltageUnit.Volts;
 
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.device.motor.MotorBuilder;
-import com.nicoletfear.lib.units.Angle;
-import com.nicoletfear.lib.units.AngularVelocity;
-import com.nicoletfear.lib.units.Time;
-import com.nicoletfear.lib.units.Voltage;
+import com.nicoletfear.lib.unit.Angle;
+import com.nicoletfear.lib.unit.AngularVelocity;
+import com.nicoletfear.lib.unit.Time;
+import com.nicoletfear.lib.unit.Voltage;
 import java.util.HashMap;
 import java.util.Optional;
 import org.wpilib.math.system.DCMotor;

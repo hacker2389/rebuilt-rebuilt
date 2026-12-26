@@ -1,14 +1,15 @@
 package com.nicoletfear.lib.device.led;
 
-import static com.nicoletfear.lib.units.TemperatureUnit.Kelvin;
+import static com.nicoletfear.lib.unit.TemperatureUnit.Kelvin;
 
-import com.nicoletfear.lib.units.Temperature;
-import com.nicoletfear.lib.units.Voltage;
+import com.nicoletfear.lib.device.Device;
+import com.nicoletfear.lib.unit.Temperature;
+import com.nicoletfear.lib.unit.Voltage;
 import org.littletonrobotics.junction.AutoLog;
 import org.wpilib.util.Color;
 
 /** Interface for communicating with an LED controller. */
-public interface Led {
+public interface Led extends Device<Led.LedInputs> {
 
     /**
      * Stores the inputs and status reported by an LED controller.
@@ -28,16 +29,6 @@ public interface Led {
         /** Temperature of the LED controller. */
         public Temperature temperature = Kelvin.of(294.0);
     }
-
-    /**
-     * Updates the provided inputs with the latest LED controller data.
-     *
-     * <p>This is done instead of simply returning a new inputs object so that we can reuse inputs objects, and don't
-     * have to waste time each loop period allocating a bunch of new inputs objects.
-     *
-     * @param inputs the input object whose data will be updated
-     */
-    void updateInputs(LedInputs inputs);
 
     /**
      * Sets the color of all connected LEDs to the provided color.

@@ -1,15 +1,16 @@
 package com.nicoletfear.lib.device.motor;
 
-import static com.nicoletfear.lib.units.TemperatureUnit.Kelvin;
+import static com.nicoletfear.lib.unit.TemperatureUnit.Kelvin;
 
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.nicoletfear.lib.CanId;
-import com.nicoletfear.lib.units.Angle;
-import com.nicoletfear.lib.units.AngularAcceleration;
-import com.nicoletfear.lib.units.AngularVelocity;
-import com.nicoletfear.lib.units.Current;
-import com.nicoletfear.lib.units.Temperature;
-import com.nicoletfear.lib.units.Voltage;
+import com.nicoletfear.lib.device.Device;
+import com.nicoletfear.lib.unit.Angle;
+import com.nicoletfear.lib.unit.AngularAcceleration;
+import com.nicoletfear.lib.unit.AngularVelocity;
+import com.nicoletfear.lib.unit.Current;
+import com.nicoletfear.lib.unit.Temperature;
+import com.nicoletfear.lib.unit.Voltage;
 import org.littletonrobotics.junction.AutoLog;
 
 /**
@@ -21,7 +22,7 @@ import org.littletonrobotics.junction.AutoLog;
  * <p>Implementations of this class are responsible for updating motor inputs, configuring follower motors, setting
  * motor control modes, and applying position, velocity, and voltage commands.
  */
-public interface Motor {
+public interface Motor extends Device<Motor.MotorInputs> {
 
     /**
      * Stores the inputs and status information reported by a motor.
@@ -56,16 +57,6 @@ public interface Motor {
         /** Current motor temperature. */
         public Temperature temperature = Kelvin.of(294.0);
     }
-
-    /**
-     * Updates the provided inputs with the motor's current status.
-     *
-     * <p>This is done instead of simply returning a new inputs object so that we can reuse inputs objects, and don't
-     * have to waste time each loop period allocating a bunch of new inputs objects.
-     *
-     * @param inputs object that should be populated with the motor's current inputs
-     */
-    void updateInputs(MotorInputs inputs);
 
     /**
      * Configures this motor to follow another motor.

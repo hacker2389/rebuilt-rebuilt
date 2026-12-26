@@ -3,7 +3,7 @@ package com.nicoletfear.robot.subsystems.intake;
 import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.system.Subsystem;
-import com.nicoletfear.lib.units.Distance;
+import com.nicoletfear.lib.unit.Distance;
 import com.nicoletfear.robot.subsystems.intake.Arm.ArmState;
 import com.nicoletfear.robot.subsystems.intake.Wheels.WheelState;
 

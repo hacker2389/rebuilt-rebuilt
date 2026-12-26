@@ -1,10 +1,10 @@
 package com.nicoletfear.lib;
 
-import static com.nicoletfear.lib.units.FrequencyUnit.Hertz;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
+import static com.nicoletfear.lib.unit.FrequencyUnit.Hertz;
+import static com.nicoletfear.lib.unit.VoltageUnit.Volts;
 
-import com.nicoletfear.lib.units.Frequency;
-import com.nicoletfear.lib.units.Voltage;
+import com.nicoletfear.lib.unit.Frequency;
+import com.nicoletfear.lib.unit.Voltage;
 
 /** Constants related to every device on the robot. */
 public final class DeviceConstants {

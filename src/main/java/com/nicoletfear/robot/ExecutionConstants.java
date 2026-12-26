@@ -1,8 +1,8 @@
 package com.nicoletfear.robot;
 
-import static com.nicoletfear.lib.units.FrequencyUnit.Hertz;
+import static com.nicoletfear.lib.unit.FrequencyUnit.Hertz;
 
-import com.nicoletfear.lib.units.Frequency;
+import com.nicoletfear.lib.unit.Frequency;
 
 /** Constants critical to the way the code is executed. */
 public final class ExecutionConstants {

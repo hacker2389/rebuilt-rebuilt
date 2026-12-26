@@ -1,7 +1,7 @@
 package com.nicoletfear.robot.subsystems.drivebase;
 
-import static com.nicoletfear.lib.units.DistanceUnit.Meters;
-import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
+import static com.nicoletfear.lib.unit.DistanceUnit.Meters;
+import static com.nicoletfear.lib.unit.VelocityUnit.MetersPerSecond;
 
 import com.nicoletfear.lib.device.motor.FeedforwardValues;
 import com.nicoletfear.lib.device.motor.MotorBuilder;
@@ -9,8 +9,8 @@ import com.nicoletfear.lib.module.LinearVelocityModule;
 import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.units.Distance;
-import com.nicoletfear.lib.units.Velocity;
+import com.nicoletfear.lib.unit.Distance;
+import com.nicoletfear.lib.unit.Velocity;
 import com.nicoletfear.robot.subsystems.drivebase.Drivebase.DrivebaseConstants;
 
 /**

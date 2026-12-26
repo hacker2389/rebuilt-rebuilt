@@ -46,4 +46,9 @@ public abstract class Mechanism<S extends State, M extends Module> extends Subsy
         super.logOutputs();
         module.log();
     }
+
+    @Override
+    public void close() throws Exception {
+        module.close();
+    }
 }

@@ -1,11 +1,11 @@
 package com.nicoletfear.lib.module;
 
-import static com.nicoletfear.lib.units.AngleUnit.Radians;
-import static com.nicoletfear.lib.units.DistanceUnit.Meters;
+import static com.nicoletfear.lib.unit.AngleUnit.Radians;
+import static com.nicoletfear.lib.unit.DistanceUnit.Meters;
 
+import com.nicoletfear.lib.device.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.device.motor.MotorBuilder;
-import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
-import com.nicoletfear.lib.units.Distance;
+import com.nicoletfear.lib.unit.Distance;
 
 /**
  * A module that controls and measures the linear position of a mechanism.

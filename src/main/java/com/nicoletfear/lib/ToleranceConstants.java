@@ -1,10 +1,10 @@
 package com.nicoletfear.lib;
 
-import static com.nicoletfear.lib.units.AngleUnit.Radians;
-import static com.nicoletfear.lib.units.DistanceUnit.Meters;
+import static com.nicoletfear.lib.unit.AngleUnit.Radians;
+import static com.nicoletfear.lib.unit.DistanceUnit.Meters;
 
-import com.nicoletfear.lib.units.Angle;
-import com.nicoletfear.lib.units.Distance;
+import com.nicoletfear.lib.unit.Angle;
+import com.nicoletfear.lib.unit.Distance;
 
 /** This file houses all of the general constants that are needed to run the robot. */
 public final class ToleranceConstants {

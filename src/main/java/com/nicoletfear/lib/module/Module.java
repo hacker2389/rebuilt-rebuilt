@@ -1,12 +1,12 @@
 package com.nicoletfear.lib.module;
 
+import com.nicoletfear.lib.device.absencoder.AbsoluteEncoder;
+import com.nicoletfear.lib.device.absencoder.AbsoluteEncoderBuilder;
+import com.nicoletfear.lib.device.absencoder.AbsoluteEncoderInputsAutoLogged;
 import com.nicoletfear.lib.device.motor.Motor;
 import com.nicoletfear.lib.device.motor.MotorBuilder;
 import com.nicoletfear.lib.device.motor.MotorInputsAutoLogged;
-import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoder;
-import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
-import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderInputsAutoLogged;
-import com.nicoletfear.lib.units.Voltage;
+import com.nicoletfear.lib.unit.Voltage;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 import org.littletonrobotics.junction.Logger;
@@ -19,7 +19,7 @@ import org.littletonrobotics.junction.Logger;
  * <p>Specific module types, such as position and velocity modules, extend this class to add functionality for
  * controlling a particular type of mechanism.
  */
-public abstract class Module {
+public abstract class Module implements AutoCloseable {
 
     /** The main motor of the module. */
     protected final Motor leader;
@@ -136,4 +136,17 @@ public abstract class Module {
 
     /** Logs useful data from the module, like desired velocity or desired position. */
     public abstract void log();
+
+    @Override
+    public void close() throws Exception {
+        leader.close();
+
+        if (absoluteEncoder != null) {
+            absoluteEncoder.close();
+        }
+
+        for (Motor follower : followers) {
+            follower.close();
+        }
+    }
 }

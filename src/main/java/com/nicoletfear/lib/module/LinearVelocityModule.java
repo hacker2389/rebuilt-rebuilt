@@ -1,14 +1,14 @@
 package com.nicoletfear.lib.module;
 
-import static com.nicoletfear.lib.units.AngleUnit.Radians;
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
-import static com.nicoletfear.lib.units.DistanceUnit.Meters;
-import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
+import static com.nicoletfear.lib.unit.AngleUnit.Radians;
+import static com.nicoletfear.lib.unit.AngularVelocityUnit.RadiansPerSecond;
+import static com.nicoletfear.lib.unit.DistanceUnit.Meters;
+import static com.nicoletfear.lib.unit.VelocityUnit.MetersPerSecond;
 
+import com.nicoletfear.lib.device.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.device.motor.MotorBuilder;
-import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
-import com.nicoletfear.lib.units.Distance;
-import com.nicoletfear.lib.units.Velocity;
+import com.nicoletfear.lib.unit.Distance;
+import com.nicoletfear.lib.unit.Velocity;
 
 /**
  * A module that controls and measures the linear velocity of a mechanism.

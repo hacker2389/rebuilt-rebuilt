@@ -1,18 +1,18 @@
 package com.nicoletfear.lib.device.motor;
 
-import static com.nicoletfear.lib.units.AngleUnit.Rotations;
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
-import static com.nicoletfear.lib.units.TimeUnit.Seconds;
+import static com.nicoletfear.lib.unit.AngleUnit.Rotations;
+import static com.nicoletfear.lib.unit.AngularVelocityUnit.RotationsPerSecond;
+import static com.nicoletfear.lib.unit.TimeUnit.Seconds;
 
 import com.ctre.phoenix6.sim.TalonFXSimState;
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.simulation.SimulationManager;
-import com.nicoletfear.lib.units.AngleUnit;
-import com.nicoletfear.lib.units.AngularVelocityUnit;
-import com.nicoletfear.lib.units.CurrentUnit;
-import com.nicoletfear.lib.units.TemperatureUnit;
-import com.nicoletfear.lib.units.Timestamp;
-import com.nicoletfear.lib.units.VoltageUnit;
+import com.nicoletfear.lib.unit.AngleUnit;
+import com.nicoletfear.lib.unit.AngularVelocityUnit;
+import com.nicoletfear.lib.unit.CurrentUnit;
+import com.nicoletfear.lib.unit.TemperatureUnit;
+import com.nicoletfear.lib.unit.Timestamp;
+import com.nicoletfear.lib.unit.VoltageUnit;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.system.RobotController;
 import org.wpilib.system.Timer;

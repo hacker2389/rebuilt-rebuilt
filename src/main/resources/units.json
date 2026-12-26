@@ -1,5 +1,5 @@
 {
-    "package": "com.nicoletfear.lib.units",
+    "package": "com.nicoletfear.lib.unit",
     "quantities": [
         {
             "name": "Distance",

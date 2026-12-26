@@ -1,6 +1,6 @@
 package com.nicoletfear.lib.device.led;
 
-import static com.nicoletfear.lib.units.FrequencyUnit.Hertz;
+import static com.nicoletfear.lib.unit.FrequencyUnit.Hertz;
 
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.StatusSignalCollection;
@@ -8,8 +8,8 @@ import com.ctre.phoenix6.controls.SolidColor;
 import com.ctre.phoenix6.hardware.CANdle;
 import com.ctre.phoenix6.signals.RGBWColor;
 import com.nicoletfear.lib.DeviceConstants;
-import com.nicoletfear.lib.units.TemperatureUnit;
-import com.nicoletfear.lib.units.VoltageUnit;
+import com.nicoletfear.lib.unit.TemperatureUnit;
+import com.nicoletfear.lib.unit.VoltageUnit;
 import org.wpilib.units.measure.Temperature;
 import org.wpilib.units.measure.Voltage;
 import org.wpilib.util.Color;
@@ -89,5 +89,10 @@ public final class Candle implements Led {
                 .withLEDStartIndex(index)
                 .withLEDEndIndex(index)
                 .withColor(new RGBWColor(color)));
+    }
+
+    @Override
+    public void close() {
+        led.close();
     }
 }

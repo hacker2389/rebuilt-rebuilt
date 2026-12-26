@@ -1,7 +1,7 @@
 package com.nicoletfear.lib.device.motor;
 
-import static com.nicoletfear.lib.units.AngularAccelerationUnit.RotationsPerSecondSquared;
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
+import static com.nicoletfear.lib.unit.AngularAccelerationUnit.RotationsPerSecondSquared;
+import static com.nicoletfear.lib.unit.AngularVelocityUnit.RotationsPerSecond;
 
 import com.ctre.phoenix6.configs.FeedbackConfigs;
 import com.ctre.phoenix6.configs.MotionMagicConfigs;

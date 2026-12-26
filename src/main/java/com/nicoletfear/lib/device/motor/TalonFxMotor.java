@@ -1,11 +1,11 @@
 package com.nicoletfear.lib.device.motor;
 
-import static com.nicoletfear.lib.units.AngleUnit.Radians;
-import static com.nicoletfear.lib.units.AngleUnit.Rotations;
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
-import static com.nicoletfear.lib.units.FrequencyUnit.Hertz;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
+import static com.nicoletfear.lib.unit.AngleUnit.Radians;
+import static com.nicoletfear.lib.unit.AngleUnit.Rotations;
+import static com.nicoletfear.lib.unit.AngularVelocityUnit.RadiansPerSecond;
+import static com.nicoletfear.lib.unit.AngularVelocityUnit.RotationsPerSecond;
+import static com.nicoletfear.lib.unit.FrequencyUnit.Hertz;
+import static com.nicoletfear.lib.unit.VoltageUnit.Volts;
 
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.StatusSignalCollection;
@@ -20,15 +20,15 @@ import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.Configurator;
 import com.nicoletfear.lib.DeviceConstants;
-import com.nicoletfear.lib.units.Angle;
-import com.nicoletfear.lib.units.AngleUnit;
-import com.nicoletfear.lib.units.AngularAccelerationUnit;
-import com.nicoletfear.lib.units.AngularVelocity;
-import com.nicoletfear.lib.units.AngularVelocityUnit;
-import com.nicoletfear.lib.units.CurrentUnit;
-import com.nicoletfear.lib.units.TemperatureUnit;
-import com.nicoletfear.lib.units.Voltage;
-import com.nicoletfear.lib.units.VoltageUnit;
+import com.nicoletfear.lib.unit.Angle;
+import com.nicoletfear.lib.unit.AngleUnit;
+import com.nicoletfear.lib.unit.AngularAccelerationUnit;
+import com.nicoletfear.lib.unit.AngularVelocity;
+import com.nicoletfear.lib.unit.AngularVelocityUnit;
+import com.nicoletfear.lib.unit.CurrentUnit;
+import com.nicoletfear.lib.unit.TemperatureUnit;
+import com.nicoletfear.lib.unit.Voltage;
+import com.nicoletfear.lib.unit.VoltageUnit;
 import org.wpilib.units.measure.AngularAcceleration;
 import org.wpilib.units.measure.Current;
 import org.wpilib.units.measure.Temperature;
@@ -235,5 +235,10 @@ public class TalonFxMotor implements Motor {
     @Override
     public CanId getId() {
         return id;
+    }
+
+    @Override
+    public void close() {
+        motor.close();
     }
 }

@@ -4,7 +4,7 @@ package com.nicoletfear.lib.system;
  * Represents a component of the robot with functionality that should be run periodically, potentially made up of other
  * components.
  */
-public abstract class Component {
+public abstract class Component implements AutoCloseable {
 
     /** Name used to identify and log this system. */
     protected String name;
@@ -53,5 +53,12 @@ public abstract class Component {
         updateInputs();
         execute();
         logOutputs();
+    }
+
+    @Override
+    public void close() throws Exception {
+        for (Component component : components) {
+            component.close();
+        }
     }
 }

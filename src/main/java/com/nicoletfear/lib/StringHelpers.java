@@ -15,7 +15,7 @@ public final class StringHelpers {
      */
     public static String camelCaseToWords(String name) {
         if (name.isEmpty()) {
-            return name;
+            return "";
         }
 
         // Converts camel case to Pascal case, then calls pascalCaseToWords
@@ -30,10 +30,6 @@ public final class StringHelpers {
      * @return the string with spaces inserted at the boundaries described above, or the input unchanged if it is empty
      */
     public static String pascalCaseToWords(String name) {
-        if (name.isEmpty()) {
-            return name;
-        }
-
         // Separates acronyms from captialized words.
         String result = name.replaceAll("([A-Z]+)([A-Z][a-z])", "$1 $2");
         // Separates lowercase letters or digits from uppercase letters.
@@ -56,7 +52,7 @@ public final class StringHelpers {
      */
     public static String screamingSnakeCaseToWords(String name) {
         if (name.isEmpty()) {
-            return name;
+            return "";
         }
 
         Locale locale = Locale.getDefault();

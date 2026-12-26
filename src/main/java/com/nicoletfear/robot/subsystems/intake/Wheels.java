@@ -1,6 +1,6 @@
 package com.nicoletfear.robot.subsystems.intake;
 
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
+import static com.nicoletfear.lib.unit.AngularVelocityUnit.RadiansPerSecond;
 
 import com.nicoletfear.lib.device.motor.FeedforwardValues;
 import com.nicoletfear.lib.device.motor.MotorBuilder;
@@ -8,7 +8,7 @@ import com.nicoletfear.lib.module.AngularVelocityModule;
 import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.units.AngularVelocity;
+import com.nicoletfear.lib.unit.AngularVelocity;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 
 /**

@@ -11,6 +11,7 @@ tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
     javaLauncher = javaLauncher
+    jvmArgs '-Xshare:off'
 
     testLogging {
         events = ['skipped', 'failed']
@@ -35,7 +36,7 @@ def coverageExcludes = [
     'com/nicoletfear/robot/constants/BuildConstants*',
     'com/nicoletfear/robot/Main*',
     'com/nicoletfear/lib/unitsgen/**',
-    '**/*AutoLogged*'
+    '**/*AutoLogged*',
 ]
 
 def coverageClassDirectories = files(sourceSets.main.output).asFileTree.matching {
@@ -99,6 +100,39 @@ tasks.named('check') {
 }
 
 // ---------------------------------------------------------------------------
+// Mockito
+// ---------------------------------------------------------------------------
+
+configurations {
+    mockitoAgent
+}
+
+dependencies {
+    mockitoAgent(libs.mockito.core) {
+        transitive = false
+    }
+}
+
+abstract class MockitoAgentProvider implements CommandLineArgumentProvider {
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getAgentJar()
+
+    @Override
+    Iterable<String> asArguments() {
+        [
+            "-javaagent:${agentJar.asPath}"
+        ]
+    }
+}
+
+tasks.named('test', Test) {
+    jvmArgumentProviders.add(objects.newInstance(MockitoAgentProvider).tap {
+        agentJar.from(configurations.mockitoAgent)
+    })
+}
+
+// ---------------------------------------------------------------------------
 // PIT mutation testing
 // ---------------------------------------------------------------------------
 
@@ -137,7 +171,7 @@ def mutationTest = tasks.register('mutationTest', JavaExec) {
     def classPath = [
         sourceSets.main.output.asPath,
         sourceSets.test.output.asPath,
-        configurations.testRuntimeClasspath.asPath
+        configurations.testRuntimeClasspath.asPath,
     ].join(File.pathSeparator)
 
     // WPILib loads JNI libraries from build/jni/release. PIT starts its own
@@ -148,19 +182,19 @@ def mutationTest = tasks.register('mutationTest', JavaExec) {
             '--reportDir', pitestReportDir.get().asFile.absolutePath,
             '--targetClasses', mutationTargetClasses,
             '--targetTests', 'com.nicoletfear.*Test',
-            '--excludedClasses', 'com.nicoletfear.robot.constants.BuildConstants,com.nicoletfear.robot.Main',
+            '--excludedClasses', 'com.nicoletfear.robot.constants.BuildConstants,com.nicoletfear.robot.Main,com.nicoletfear.*Test,com.nicoletfear.lib.unit.TestQuantity,com.nicoletfear.lib.unit.TestUnit',
             '--sourceDirs', sourceSets.main.java.srcDirs.collect {
                 it.absolutePath
             }.join(','),
             '--classPath', classPath,
-            '--jvmArgs', "-Djava.library.path=${nativeLibraryDir}",
+            '--jvmArgs', "-Djava.library.path=${nativeLibraryDir},--enable-native-access=ALL-UNNAMED,-Xshare:off",
             '--mutationThreshold', mutationThreshold,
             '--outputFormats', 'HTML,XML',
             '--timestampedReports', 'false',
             '--threads', '4',
             '--mutators', 'DEFAULTS',
             '--testPlugin', 'junit5',
-            '--failWhenNoMutations', 'false'
+            '--failWhenNoMutations', 'false',
     )
 
     outputs.dir(pitestReportDir)

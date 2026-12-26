@@ -1,8 +1,8 @@
 package com.nicoletfear.lib.system;
 
-import static com.nicoletfear.lib.units.TimeUnit.Seconds;
+import static com.nicoletfear.lib.unit.TimeUnit.Seconds;
 
-import com.nicoletfear.lib.units.Timestamp;
+import com.nicoletfear.lib.unit.Timestamp;
 import org.wpilib.system.Timer;
 
 /**

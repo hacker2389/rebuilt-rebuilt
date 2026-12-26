@@ -1,7 +1,7 @@
 package com.nicoletfear.robot;
 
-import static com.nicoletfear.lib.units.AngleUnit.Radians;
-import static com.nicoletfear.lib.units.DistanceUnit.Meters;
+import static com.nicoletfear.lib.unit.AngleUnit.Radians;
+import static com.nicoletfear.lib.unit.DistanceUnit.Meters;
 
 import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Component;
